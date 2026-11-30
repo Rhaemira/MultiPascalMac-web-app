@@ -1,0 +1,5 @@
+{
+  "name": "Multi-Pascal",
+  "description": "An interactive workbench for the MPWin / Multi-Pascal parallel-programming teaching language with source editor, compiler, interpreter, and virtual processor simulator.",
+  "requestFramePermissions": []
+}
