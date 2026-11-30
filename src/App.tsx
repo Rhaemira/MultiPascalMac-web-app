@@ -109,6 +109,7 @@ export function App() {
   const [options, setOptions] = useState<ProgramOptions>(createDefaultProgramOptions);
 
   const [openMenu, setOpenMenu] = useState<'file' | 'samples' | null>(null);
+  const [menuAlignRight, setMenuAlignRight] = useState<boolean>(true);
   const [topHeightRatio, setTopHeightRatio] = useState<number>(0.62);
   const [inspectorWidth, setInspectorWidth] = useState<number>(328);
 
@@ -650,7 +651,7 @@ export function App() {
       />
 
       {/* App Header */}
-      <header className="shrink-0 bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border-b border-black/10 dark:border-white/10">
+      <header className="relative z-30 shrink-0 bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border-b border-black/10 dark:border-white/10">
         <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-[11px] bg-gradient-to-br from-[#2E6EFF] to-[#8C45F2] flex items-center justify-center text-white shadow-xs shrink-0">
@@ -758,7 +759,13 @@ export function App() {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
-              onClick={() => setOpenMenu((m) => (m === 'file' ? null : 'file'))}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                setMenuAlignRight(rect.left + rect.width / 2 > window.innerWidth / 2);
+                setOpenMenu((m) => (m === 'file' ? null : 'file'));
+              }}
+              aria-expanded={openMenu === 'file'}
+              aria-haspopup="menu"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 hover:bg-black/5 dark:hover:bg-white/5"
             >
               <FileText className="w-3.5 h-3.5" />
@@ -766,7 +773,9 @@ export function App() {
               <ChevronDown className="w-3 h-3 opacity-60" />
             </button>
             {openMenu === 'file' && (
-              <div className="absolute right-0 mt-1.5 w-44 rounded-xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-xl py-1 z-40 text-xs">
+              <div
+                className={`absolute ${menuAlignRight ? 'right-0' : 'left-0'} mt-1.5 w-44 rounded-xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-xl py-1 z-40 text-xs`}
+              >
                 <button
                   type="button"
                   onClick={newFile}
@@ -803,7 +812,13 @@ export function App() {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
-              onClick={() => setOpenMenu((m) => (m === 'samples' ? null : 'samples'))}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                setMenuAlignRight(rect.left + rect.width / 2 > window.innerWidth / 2);
+                setOpenMenu((m) => (m === 'samples' ? null : 'samples'));
+              }}
+              aria-expanded={openMenu === 'samples'}
+              aria-haspopup="menu"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 hover:bg-black/5 dark:hover:bg-white/5"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#2E6EFF]" />
@@ -811,7 +826,9 @@ export function App() {
               <ChevronDown className="w-3 h-3 opacity-60" />
             </button>
             {openMenu === 'samples' && (
-              <div className="absolute right-0 mt-1.5 w-64 rounded-xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-xl py-1 z-40 text-xs">
+              <div
+                className={`absolute ${menuAlignRight ? 'right-0' : 'left-0'} mt-1.5 w-64 rounded-xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-xl py-1 z-40 text-xs`}
+              >
                 {SAMPLES.map((sample) => (
                   <button
                     key={sample.id}
