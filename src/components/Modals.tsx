@@ -60,10 +60,10 @@ export const ParametersModal: React.FC<ParametersModalProps> = ({
       aria-label="Simulation Parameters"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
     >
-      <div className="w-full max-w-[620px] max-h-[85vh] flex flex-col rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 dark:border-white/10">
+      <div className="w-full max-w-[620px] max-h-[88dvh] flex flex-col rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4 border-b border-black/10 dark:border-white/10">
           <div>
-            <h2 className="text-lg font-bold">Simulation Parameters</h2>
+            <h2 className="text-base sm:text-lg font-bold">Simulation Parameters</h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
               Tune scheduling and simulated operation costs.
             </p>
@@ -71,21 +71,21 @@ export const ParametersModal: React.FC<ParametersModalProps> = ({
           <button
             type="button"
             onClick={resetDefaults}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5"
+            className="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5"
           >
             Reset Defaults
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-3.5 text-sm">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5 text-sm">
           <ParamSection title="Scheduler" icon={<RefreshCw className="w-4 h-4 text-[#2E6EFF]" />}>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-3">
               <label htmlFor="mp-policy-select">Policy</label>
               <select
                 id="mp-policy-select"
                 value={policy}
                 onChange={(e) => setPolicy(e.target.value as SchedulingPolicy)}
-                className="w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs"
+                className="w-36 sm:w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs"
               >
                 {Object.values(SchedulingPolicy).map((p) => (
                   <option key={p} value={p}>
@@ -94,7 +94,7 @@ export const ParametersModal: React.FC<ParametersModalProps> = ({
                 ))}
               </select>
             </div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-3">
               <label htmlFor="mp-time-alarm">Time alarm</label>
               <input
                 id="mp-time-alarm"
@@ -102,10 +102,10 @@ export const ParametersModal: React.FC<ParametersModalProps> = ({
                 placeholder="Optional"
                 value={timeLimit}
                 onChange={(e) => setTimeLimit(e.target.value)}
-                className="w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs font-mono"
+                className="w-36 sm:w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs font-mono"
               />
             </div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-3">
               <label htmlFor="mp-random-seed">Random seed</label>
               <input
                 id="mp-random-seed"
@@ -113,7 +113,7 @@ export const ParametersModal: React.FC<ParametersModalProps> = ({
                 placeholder="Unsigned integer"
                 value={seed}
                 onChange={(e) => setSeed(e.target.value)}
-                className="w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs font-mono"
+                className="w-36 sm:w-48 px-2.5 py-1.5 rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-800 text-xs font-mono"
               />
             </div>
           </ParamSection>
@@ -299,16 +299,16 @@ export const InputModal: React.FC<InputModalProps> = ({
       aria-label="Program Input"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
     >
-      <div className="w-full max-w-[650px] h-[520px] flex flex-col rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 dark:border-white/10">
+      <div className="w-full max-w-[650px] h-[min(520px,85dvh)] flex flex-col rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4 border-b border-black/10 dark:border-white/10">
           <div>
-            <h2 className="text-lg font-bold">Program Input</h2>
+            <h2 className="text-base sm:text-lg font-bold">Program Input</h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
               Enter values separated by spaces or new lines, or load an input file.
             </p>
           </div>
           {inputSourceName && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 shrink-0">
               <FileText className="w-3.5 h-3.5" />
               <span>{inputSourceName}</span>
             </span>
@@ -321,11 +321,11 @@ export const InputModal: React.FC<InputModalProps> = ({
             onChange={(e) => onChangeText(e.target.value)}
             placeholder="e.g. 5 2 8 1 9 3 7 4"
             aria-label="Program input text"
-            className="w-full h-full resize-none rounded-xl p-3 font-mono text-[13px] bg-black/[0.035] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#8C45F2]/40"
+            className="w-full h-full resize-none rounded-xl p-3 font-mono text-[13px] bg-black/[0.035] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#8C45F2]/40 select-text"
           />
         </div>
 
-        <div className="flex items-center justify-between px-5 py-3.5 border-t border-black/10 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-3.5 border-t border-black/10 dark:border-white/10">
           <div className="flex items-center gap-2">
             <input
               ref={fileRef}
@@ -387,7 +387,7 @@ export const AboutModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       aria-label="About Multi-Pascal"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
     >
-      <div className="w-full max-w-[430px] rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl p-7 flex flex-col items-center text-center gap-3.5">
+      <div className="w-full max-w-[430px] max-h-[88dvh] overflow-y-auto rounded-2xl bg-white dark:bg-neutral-900 border border-black/15 dark:border-white/15 shadow-2xl p-5 sm:p-7 flex flex-col items-center text-center gap-3.5">
         <div className="w-[88px] h-[88px] rounded-[20px] overflow-hidden shadow-md">
           {!imgFailed ? (
             <img

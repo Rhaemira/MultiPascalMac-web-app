@@ -110,6 +110,7 @@ export function App() {
 
   const [openMenu, setOpenMenu] = useState<'file' | 'samples' | null>(null);
   const [menuAlignRight, setMenuAlignRight] = useState<boolean>(true);
+  const [mobileSection, setMobileSection] = useState<'source' | 'results' | 'inspector'>('source');
   const [topHeightRatio, setTopHeightRatio] = useState<number>(0.62);
   const [inspectorWidth, setInspectorWidth] = useState<number>(328);
 
@@ -206,6 +207,7 @@ export function App() {
       setDiagnostics(formatDiagnosticWithSource(err, source));
       setStatusMessage('Compilation failed');
       setSelectedTab('diagnostics');
+      setMobileSection('results');
       return null;
     }
   }, [invalidateExecution, source]);
@@ -251,6 +253,7 @@ export function App() {
           else if (outcome.tag === 'runtimeError' || outcome.tag === 'timeLimitExceeded') {
             setSelectedTab('diagnostics');
           }
+          setMobileSection('results');
         }
       };
 
@@ -432,6 +435,7 @@ export function App() {
     invalidateExecution(true);
     setStatusMessage('New document');
     setSelectedTab('output');
+    setMobileSection('source');
     setOpenMenu(null);
   };
 
@@ -446,6 +450,7 @@ export function App() {
     invalidateExecution(true);
     setStatusMessage(`Loaded sample · ${sample.name}`);
     setSelectedTab('output');
+    setMobileSection('source');
     setOpenMenu(null);
   };
 
@@ -625,7 +630,7 @@ export function App() {
       : '#21B894';
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 select-none">
+    <div className="flex flex-col h-dvh w-full overflow-hidden bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 select-none">
       {/* Hidden file inputs */}
       <input
         ref={sourceFileInputRef}
@@ -652,10 +657,10 @@ export function App() {
 
       {/* App Header */}
       <header className="relative z-30 shrink-0 bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border-b border-black/10 dark:border-white/10">
-        <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-[11px] bg-gradient-to-br from-[#2E6EFF] to-[#8C45F2] flex items-center justify-center text-white shadow-xs shrink-0">
-              <Cpu className="w-[18px] h-[18px]" />
+        <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 pt-2.5 pb-2 sm:px-4 sm:pt-3 sm:pb-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[11px] bg-gradient-to-br from-[#2E6EFF] to-[#8C45F2] flex items-center justify-center text-white shadow-xs shrink-0">
+              <Cpu className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </div>
             <div className="min-w-0">
               <div className="text-sm font-semibold leading-tight">Multi-Pascal</div>
@@ -673,20 +678,20 @@ export function App() {
             </div>
 
             <div
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium"
               style={{ backgroundColor: `${statusColor}1F` }}
             >
               <span
                 className="w-[7px] h-[7px] rounded-full shrink-0"
                 style={{ backgroundColor: statusColor }}
               />
-              <span className="truncate max-w-[220px]">{statusMessage}</span>
+              <span className="truncate max-w-[130px] sm:max-w-[220px]">{statusMessage}</span>
             </div>
           </div>
         </div>
 
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center gap-2 px-4 pb-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 pb-2 sm:px-4 sm:pb-2.5">
           <button
             type="button"
             disabled={isRunning}
@@ -888,33 +893,98 @@ export function App() {
 
       {/* Quick Start Banner */}
       {shouldShowQuickStart && (
-        <div className="shrink-0 flex flex-wrap items-center gap-2.5 px-4 py-2 bg-[#2E6EFF]/[0.055] border-b border-black/10 dark:border-white/10 text-xs">
+        <div className="shrink-0 flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 sm:px-4 sm:py-2 bg-[#2E6EFF]/[0.055] border-b border-black/10 dark:border-white/10 text-[11px] sm:text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#2E6EFF]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Quick start</span>
           </span>
-          <span className="w-px h-4 bg-black/10 dark:bg-white/10" />
-          <QuickStep number="1" title="Edit source" />
+          <span className="w-px h-3.5 bg-black/10 dark:bg-white/10" />
+          <QuickStep number="1" title="Edit" />
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <QuickStep number="2" title="Compile · ⌘F9" />
+          <QuickStep number="2" title="Compile" />
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <QuickStep number="3" title="Run · F9" />
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-500 dark:text-neutral-400">
-            Explore Output, Processes and Activity below
+          <QuickStep number="3" title="Run" />
+          <span className="hidden sm:inline text-neutral-500 dark:text-neutral-400">
+            · Explore Output, Processes and Activity below
           </span>
         </div>
       )}
 
-      {/* Main Split Workspace */}
+      {/* Mobile Workspace Section Switcher (< md) */}
+      <div
+        role="tablist"
+        aria-label="Workspace view"
+        className="md:hidden shrink-0 grid grid-cols-3 gap-1 px-3 py-1.5 bg-black/[0.03] dark:bg-white/[0.03] border-b border-black/10 dark:border-white/10"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileSection === 'source'}
+          onClick={() => setMobileSection('source')}
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            mobileSection === 'source'
+              ? 'bg-white dark:bg-neutral-800 text-[#2E6EFF] shadow-xs border border-black/10 dark:border-white/10'
+              : 'text-neutral-600 dark:text-neutral-400'
+          }`}
+        >
+          <Code2 className="w-3.5 h-3.5" />
+          <span>Source</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileSection === 'results'}
+          onClick={() => setMobileSection('results')}
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            mobileSection === 'results'
+              ? 'bg-white dark:bg-neutral-800 text-[#21B894] shadow-xs border border-black/10 dark:border-white/10'
+              : 'text-neutral-600 dark:text-neutral-400'
+          }`}
+        >
+          <Activity className="w-3.5 h-3.5" />
+          <span>Results</span>
+          {diagnostics.length > 0 ? (
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EB3B4D]" />
+          ) : output.length > 0 ? (
+            <span className="w-1.5 h-1.5 rounded-full bg-[#21B894]" />
+          ) : null}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileSection === 'inspector'}
+          onClick={() => setMobileSection('inspector')}
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            mobileSection === 'inspector'
+              ? 'bg-white dark:bg-neutral-800 text-[#8C45F2] shadow-xs border border-black/10 dark:border-white/10'
+              : 'text-neutral-600 dark:text-neutral-400'
+          }`}
+        >
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          <span>Inspector</span>
+        </button>
+      </div>
+
+      {/* Main Split Workspace (Desktop split / Mobile tabbed) */}
       <div ref={workspaceRef} className="flex-1 min-h-0 flex flex-col overflow-hidden">
         {/* Top half: Source + Inspector */}
         <div
-          className="flex min-h-0 overflow-hidden"
-          style={{ height: `${topHeightRatio * 100}%` }}
+          style={
+            {
+              '--top-ratio': `${topHeightRatio * 100}%`,
+              '--insp-w': `${inspectorWidth}px`,
+            } as React.CSSProperties
+          }
+          className={`${
+            mobileSection === 'results' ? 'hidden md:flex' : 'flex flex-1 md:flex-none'
+          } min-h-0 overflow-hidden md:h-[var(--top-ratio)]`}
         >
           {/* Source Pane */}
-          <div className="flex-1 min-w-0 flex flex-col bg-white dark:bg-neutral-950">
+          <div
+            className={`${
+              mobileSection === 'source' ? 'flex' : 'hidden md:flex'
+            } flex-1 min-w-0 flex-col bg-white dark:bg-neutral-950`}
+          >
             <div className="flex items-center justify-between px-3.5 py-2 bg-black/[0.035] dark:bg-white/[0.04] border-b border-black/10 dark:border-white/10 shrink-0">
               <div className="flex items-center gap-1.5">
                 <Code2 className="w-4 h-4 text-[#2E6EFF]" />
@@ -938,15 +1008,16 @@ export function App() {
           {/* Horizontal splitter */}
           <div
             onMouseDown={startHorizontalDrag}
-            className="w-1 shrink-0 cursor-col-resize bg-black/10 dark:bg-white/10 hover:bg-[#2E6EFF]/50 transition-colors"
+            className="hidden md:block w-1 shrink-0 cursor-col-resize bg-black/10 dark:bg-white/10 hover:bg-[#2E6EFF]/50 transition-colors"
             role="separator"
             aria-orientation="vertical"
           />
 
           {/* Inspector Pane */}
           <aside
-            style={{ width: inspectorWidth }}
-            className="shrink-0 overflow-y-auto bg-black/[0.035] dark:bg-white/[0.04] p-3 space-y-2.5"
+            className={`${
+              mobileSection === 'inspector' ? 'block w-full' : 'hidden md:block'
+            } md:w-[var(--insp-w)] shrink-0 overflow-y-auto bg-black/[0.035] dark:bg-white/[0.04] p-3 space-y-2.5`}
           >
             <InspectorCard title="Program" icon={<FileText className="w-4 h-4 text-[#2E6EFF]" />}>
               <InspectorRow title="Document" value={documentName || 'Untitled'} />
@@ -1063,13 +1134,17 @@ export function App() {
         {/* Vertical splitter */}
         <div
           onMouseDown={startVerticalDrag}
-          className="h-1 shrink-0 cursor-row-resize bg-black/10 dark:bg-white/10 hover:bg-[#2E6EFF]/50 transition-colors"
+          className="hidden md:block h-1 shrink-0 cursor-row-resize bg-black/10 dark:bg-white/10 hover:bg-[#2E6EFF]/50 transition-colors"
           role="separator"
           aria-orientation="horizontal"
         />
 
         {/* Bottom half: Results Pane */}
-        <div className="flex-1 min-h-0 overflow-hidden">
+        <div
+          className={`${
+            mobileSection === 'results' ? 'flex-1' : 'hidden md:block md:flex-1'
+          } min-h-0 overflow-hidden`}
+        >
           <ResultsPane
             selectedTab={selectedTab}
             onSelectTab={setSelectedTab}

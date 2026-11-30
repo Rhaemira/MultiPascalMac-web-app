@@ -80,7 +80,7 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
       <div
         role="tablist"
         aria-label="Execution results"
-        className="flex items-center gap-1.5 px-2.5 py-2 bg-black/[0.035] dark:bg-white/[0.04] border-b border-black/10 dark:border-white/10 shrink-0"
+        className="flex items-center gap-1.5 px-2.5 py-2 bg-black/[0.035] dark:bg-white/[0.04] border-b border-black/10 dark:border-white/10 shrink-0 overflow-x-auto"
       >
         {RESULTS_TABS.map((tab) => {
           const Icon = tab.icon;
@@ -92,7 +92,7 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => onSelectTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 active
                   ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 shadow-xs border border-black/10 dark:border-white/10'
                   : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-black/5 dark:hover:bg-white/5'
@@ -107,13 +107,13 @@ export const ResultsPane: React.FC<ResultsPaneProps> = ({
           );
         })}
 
-        <div className="flex-1" />
+        <div className="flex-1 min-w-2" />
 
         {output.length > 0 && (
           <button
             type="button"
             onClick={onSaveLog}
-            className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white rounded-md hover:bg-black/5 dark:hover:bg-white/5"
+            className="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white rounded-md hover:bg-black/5 dark:hover:bg-white/5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Save Log</span>
@@ -237,8 +237,8 @@ const ProcessTableView: React.FC<{ processes: ProcessStatus[] }> = ({ processes 
   }
 
   return (
-    <div className="p-2.5">
-      <table className="w-full text-left border-collapse text-xs">
+    <div className="p-2.5 overflow-x-auto">
+      <table className="w-full min-w-[520px] text-left border-collapse text-xs">
         <thead>
           <tr className="border-b border-black/10 dark:border-white/10 text-[11px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
             <th className="py-2 px-2.5 font-semibold w-16">ID</th>
@@ -556,12 +556,12 @@ const ActivityMetric: React.FC<{ title: string; value: string; detail: string }>
   value,
   detail,
 }) => (
-  <div className="p-3 rounded-xl bg-black/[0.035] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-1">
+  <div className="p-2.5 sm:p-3 rounded-xl bg-black/[0.035] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-0.5 sm:space-y-1 min-w-0">
     <div className="text-[10px] font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400 truncate">
       {title}
     </div>
-    <div className="text-xl font-semibold tabular-nums">{value}</div>
-    <div className="text-[11px] text-neutral-500 dark:text-neutral-400">{detail}</div>
+    <div className="text-lg sm:text-xl font-semibold tabular-nums">{value}</div>
+    <div className="text-[10px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 truncate">{detail}</div>
   </div>
 );
 

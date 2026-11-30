@@ -321,7 +321,7 @@ export const PascalCodeEditor: React.FC<PascalCodeEditorProps> = ({
           autoCorrect="off"
           wrap="off"
           aria-label="Pascal Source Editor"
-          className="relative z-10 h-full w-full resize-none border-0 bg-transparent font-mono text-[13px] leading-[20px] px-[12px] py-[9px] text-transparent caret-[#2E6EFF] focus:outline-none selection:bg-[#2E6EFF]/20 whitespace-pre overflow-auto"
+          className="relative z-10 h-full w-full resize-none border-0 bg-transparent font-mono text-[13px] leading-[20px] px-[12px] py-[9px] text-transparent caret-[#2E6EFF] focus:outline-none selection:bg-[#2E6EFF]/20 select-text touch-pan-x touch-pan-y whitespace-pre overflow-auto"
         />
       </div>
     </div>
