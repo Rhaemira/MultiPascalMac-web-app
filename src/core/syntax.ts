@@ -441,11 +441,15 @@ export class Lexer {
       const saveLine = this.line;
       const saveCol = this.column;
       let exponent = String.fromCharCode(this.advance());
-      if (this.current === 0x2b || this.current === 0x2d) {
+      const signChar = this.peek(0);
+      if (signChar === 0x2b || signChar === 0x2d) {
         exponent += String.fromCharCode(this.advance());
       }
-      if (this.current !== undefined && Lexer.isDigit(this.current)) {
-        while (this.current !== undefined && Lexer.isDigit(this.current)) {
+      const expDigit = this.peek(0);
+      if (expDigit !== undefined && Lexer.isDigit(expDigit)) {
+        while (true) {
+          const d = this.peek(0);
+          if (d === undefined || !Lexer.isDigit(d)) break;
           exponent += String.fromCharCode(this.advance());
         }
         text += exponent;
